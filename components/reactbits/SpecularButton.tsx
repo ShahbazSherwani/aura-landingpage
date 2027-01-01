@@ -149,15 +149,19 @@ const SpecularButton = ({
 }: SpecularButtonProps) => {
   const btnRef = useRef<HTMLButtonElement>(null);
   const fxRef = useRef<HTMLSpanElement>(null);
-  const propsRef = useRef<ShaderProps>({} as ShaderProps);
+  const propsRef = useRef<ShaderProps>({ radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate });
 
-  propsRef.current = { radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate };
+  useEffect(() => {
+    propsRef.current = { radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate };
+  }, [radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate]);
 
   useEffect(() => {
     const btn = btnRef.current;
     const fx = fxRef.current;
     if (!btn || !fx) return;
 
+    // Offscreen buttons must not evict the shared background WebGL contexts.
+    const initialize = () => {
     const dpr = window.devicePixelRatio || 1;
     const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr });
     const gl = renderer.gl;
@@ -278,6 +282,23 @@ const SpecularButton = ({
       window.removeEventListener('pointermove', onPointerMove);
       if (gl.canvas.parentNode === fx) fx.removeChild(gl.canvas);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+    };
+
+    let dispose: (() => void) | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && btn.getClientRects().length) {
+        dispose ??= initialize();
+      } else {
+        dispose?.();
+        dispose = undefined;
+      }
+    }, { rootMargin: '100px' });
+    observer.observe(btn);
+
+    return () => {
+      observer.disconnect();
+      dispose?.();
     };
   }, []);
 

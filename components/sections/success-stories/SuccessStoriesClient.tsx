@@ -90,7 +90,7 @@ export function SuccessStoriesClient({stories}: {stories: readonly SuccessStory[
     if(e.target===e.currentTarget && ["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();navigate(e.key==="ArrowLeft"?-1:1);}
   }
   if(!stories.length)return null;
-  return <section id="success-stories" aria-labelledby="success-stories-heading" className="relative w-full scroll-mt-28 bg-background py-20 sm:py-28">
+  return <section id="success-stories" aria-labelledby="success-stories-heading" className="relative w-full scroll-mt-28 py-20 sm:py-28">
     <div className="container-px mx-auto max-w-350">
       <div className="flex flex-col items-center gap-4 text-center"><SectionPill label="SUCCESS STORIES" className={styles.eyebrow}/><h2 id="success-stories-heading">Funding Businesses. Transforming Lives.</h2><p className="max-w-3xl">Discover how Aurora XP can help entrepreneurs access capital, expand their businesses and unlock new opportunities.</p></div>
       {multiple&&<div className={styles.controls}><Button variant="outline" size="icon" aria-controls="success-stories-track" aria-label="Previous success story" disabled={edges.start} onClick={()=>navigate(-1)} className={styles.arrow}><ChevronLeft aria-hidden="true"/></Button><Button variant="outline" size="icon" aria-controls="success-stories-track" aria-label="Next success story" disabled={edges.end} onClick={()=>navigate(1)} className={styles.arrow}><ChevronRight aria-hidden="true"/></Button></div>}

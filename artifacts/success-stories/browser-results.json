@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "width": 1920,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    {
+      "width": 1366,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "progress": "100",
+      "placeholder": true,
+      "single": true
+    },
+    "bn",
+    {
+      "dialog": true,
+      "objectives": true,
+      "focusInside": true
+    },
+    true,
+    {
+      "bodyBg": "rgb(9, 9, 22)",
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "variable": "#090916"
+    },
+    {
+      "playing": true,
+      "paused": true,
+      "controls": true,
+      "autoplay": false,
+      "subtitles": 1
+    },
+    {
+      "carouselMoved": true,
+      "nextDisabled": true
+    },
+    true,
+    {
+      "rawHttpProductionHostExcludesDemo": true
+    }
+  ],
+  "errors": []
+}

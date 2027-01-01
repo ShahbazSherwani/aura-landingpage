@@ -1,3 +1,4 @@
+import { SuccessStories } from "@/components/sections/SuccessStories";
 import { Whitepaper } from "@/components/sections/Whitepaper";
 import { WhoWeAre } from "@/components/sections/WhoWeAre";
 import { CTA } from "@/components/sections/CTA";
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <CampaignCarousel />
+        <SuccessStories />
         <Whitepaper />
         <WhoWeAre />
         <HowItWorks />

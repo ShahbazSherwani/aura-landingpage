@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {demoStoriesAllowed,visibleSuccessStories,fundingPercentage,formatStoryAmount,safeStoryMediaUrl} from "../lib/success-stories.ts";
 import {successStories} from "../data/success-stories.ts";
-const demo=successStories[0],local={NODE_ENV:"development",DEMO_SUCCESS_STORIES_ENABLED:"true"};
+const published=successStories[0],demo={...published,publicationStatus:"draft"},local={NODE_ENV:"development",DEMO_SUCCESS_STORIES_ENABLED:"true"};
 test("demo requires an explicit local or protected-preview environment, never a query string",()=>{
   assert.equal(demoStoriesAllowed(local,"localhost"),true);
   assert.equal(demoStoriesAllowed({...local,DEMO_SUCCESS_STORIES_ENABLED:"false"},"localhost"),false);
@@ -18,11 +18,20 @@ test("demo requires an explicit local or protected-preview environment, never a 
 });
 test("only genuinely approved and completed real stories publish when demos are off",()=>{
   const env={NODE_ENV:"production"};
-  assert.deepEqual(visibleSuccessStories(successStories,env),[]);
+  assert.deepEqual(visibleSuccessStories([demo],env),[]);
   const verified={...demo,id:"verified-fixture",isDemo:false,verificationStatus:"verified",borrowerConsentStatus:"approved",testimonialApprovalStatus:"approved",mediaApprovalStatus:"approved"};
   assert.equal(visibleSuccessStories([demo,verified],env).length,1);
   for(const change of [{borrowerConsentStatus:"pending"},{verificationStatus:"pending"},{testimonialApprovalStatus:"pending"},{fundedAmount:499999},{fundingStatus:"pending"},{englishTestimonial:[]},{borrowerImage:"/approved.jpg",mediaApprovalStatus:"pending"}])assert.equal(visibleSuccessStories([{...verified,...change}],env).length,0);
   assert.equal(visibleSuccessStories([demo],local,"localhost")[0].isDemo,true);
+});
+test("explicitly published campaign is visible on Vercel production without preview flags",()=>{
+  const env={NODE_ENV:"production",VERCEL_ENV:"production",DEMO_SUCCESS_STORIES_ENABLED:"false"};
+  assert.equal(visibleSuccessStories(successStories,env,"www.auroraxp.io")[0],published);
+  assert.equal(visibleSuccessStories(successStories,{}, "auroraxp.io")[0],published);
+  assert.deepEqual(visibleSuccessStories([demo],env,"www.auroraxp.io"),[]);
+  assert.deepEqual(visibleSuccessStories([{...published,fundedAmount:1}],env),[]);
+  assert.equal(published.verificationStatus,"demo");
+  assert.equal(published.borrowerConsentStatus,"demo");
 });
 test("AP totals and completion come from one non-mutated fixture",()=>{
   const before=JSON.stringify(successStories);

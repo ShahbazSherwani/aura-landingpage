@@ -22,6 +22,7 @@ export const successStories: readonly SuccessStory[] = [{
     "এই সুযোগের জন্য আমি সত্যিই কৃতজ্ঞ। আমার মতো ক্ষুদ্র উদ্যোক্তাদের পাশে থাকার জন্য অরোরা প্ল্যাটফর্মকে অসংখ্য ধন্যবাদ!",
     "— রাকিব"
   ],
+  publicationStatus: "published",
   verificationStatus: "demo", borrowerConsentStatus: "demo",
   testimonialApprovalStatus: "demo", mediaApprovalStatus: "demo", isDemo: true
 }];

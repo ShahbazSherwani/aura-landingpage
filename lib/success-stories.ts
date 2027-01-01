@@ -6,6 +6,7 @@ export interface SuccessStory {
   borrowerImage: string | null; videoUrl: string | null; videoThumbnail: string | null;
   englishSubtitles: string | null; bengaliSubtitles: string | null;
   englishTestimonial: readonly string[]; bengaliTestimonial: readonly string[];
+  publicationStatus?: "draft" | "published";
   verificationStatus: "demo" | "pending" | "verified";
   borrowerConsentStatus: "demo" | "pending" | "approved";
   testimonialApprovalStatus: "demo" | "pending" | "approved";
@@ -35,7 +36,7 @@ export function safeStoryMediaUrl(value: string | null): string | undefined {
 export function visibleSuccessStories(stories: readonly SuccessStory[], env: StoryEnvironment, hostname=""): SuccessStory[] {
   return stories.filter(story => {
     if (story.fundingStatus !== "funded" || story.fundingTarget <= 0 || story.fundedAmount < story.fundingTarget || fundingPercentage(story) !== 100) return false;
-    if (story.isDemo) return demoStoriesAllowed(env, hostname);
+    if (story.isDemo) return story.publicationStatus === "published" || demoStoriesAllowed(env, hostname);
     const hasMedia = Boolean(story.videoUrl || story.videoThumbnail || story.borrowerImage);
     return story.verificationStatus === "verified" && story.borrowerConsentStatus === "approved" &&
       story.testimonialApprovalStatus === "approved" && story.englishTestimonial.length > 0 &&
